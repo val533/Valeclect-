@@ -1,0 +1,140 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-marca: #8cc040;
+  --color-noche: #211d1a;
+  --font-sans: 'Open Sans Variable', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  [hidden] {
+    display: none !important;
+  }
+  button {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .pildora {
+    @apply rounded-full border border-neutral-900 px-5 py-1.5 text-center text-lg transition duration-300 hover:-translate-y-0.5 hover:bg-marca/20 md:min-w-32 md:text-xl;
+  }
+  .pildora[aria-current='page'] {
+    @apply border-marca bg-marca;
+  }
+  .boton {
+    @apply cursor-pointer rounded-full bg-marca px-8 py-3 text-center text-lg transition duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:brightness-105 active:scale-95;
+  }
+  .titulo {
+    @apply text-2xl font-bold text-marca;
+  }
+  .bloque {
+    @apply block;
+  }
+  .campo {
+    @apply w-full rounded-full border border-neutral-900 px-5 py-2.5 text-lg transition outline-none focus:border-marca focus:ring-4 focus:ring-marca/30;
+  }
+  .campo[aria-invalid='true'] {
+    @apply border-red-600;
+  }
+  .error {
+    @apply block px-4 text-sm text-red-700 empty:hidden;
+  }
+  .opcion {
+    @apply flex cursor-pointer items-center gap-3 rounded-full border border-neutral-900 px-5 py-2.5 text-lg transition has-checked:border-marca has-checked:bg-marca/20 [&>input]:size-4 [&>input]:accent-marca;
+  }
+  .redondo {
+    @apply size-9 rounded-full border border-neutral-900 leading-none transition hover:bg-marca active:scale-90;
+  }
+  .modal {
+    @apply m-auto max-h-[90vh] w-[min(92vw,28rem)] overflow-y-auto rounded-3xl shadow-2xl backdrop:bg-black/50;
+  }
+}
+
+@layer components {
+  .titulo-pie {
+    @apply mb-3 text-lg font-bold text-marca;
+  }
+  .enlace-pie {
+    @apply transition duration-300 hover:pl-1.5 hover:text-marca;
+  }
+  .mancha {
+    @apply absolute rounded-full blur-3xl;
+    animation: deriva 18s ease-in-out infinite;
+  }
+}
+
+.cinta {
+  animation: cinta 30s linear infinite;
+}
+.confeti {
+  position: fixed;
+  top: -12px;
+  width: 9px;
+  height: 14px;
+  animation: caer 2.2s ease-in forwards;
+  pointer-events: none;
+}
+@keyframes cinta {
+  to { transform: translateX(-50%); }
+}
+@keyframes deriva {
+  50% { transform: translate(40px, -50px) scale(1.15); }
+}
+@keyframes caer {
+  to { transform: translateY(90vh) rotate(720deg); opacity: 0; }
+}
+
+@media (max-width: 639px) {
+  .menu {
+    display: none;
+  }
+  .menu.abierto {
+    display: flex;
+    animation: entrar 0.3s ease both;
+  }
+}
+
+/* Animaciones: cada elemento .aparecer entra escalonado según --i */
+.aparecer {
+  animation: entrar 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 120ms);
+}
+.flotar {
+  animation: flotar 5s ease-in-out infinite;
+}
+.modal[open] {
+  animation: entrar 0.35s ease both;
+}
+.girar {
+  animation: girar 0.8s linear infinite;
+}
+.rebote {
+  animation: rebote 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+
+@keyframes entrar {
+  from { opacity: 0; transform: translateY(24px); }
+}
+@keyframes flotar {
+  50% { transform: translateY(-14px) rotate(1deg); }
+}
+@keyframes girar {
+  to { transform: rotate(360deg); }
+}
+@keyframes rebote {
+  from { opacity: 0; transform: scale(0.3); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .confeti {
+    display: none;
+  }
+  .girar {
+    animation: girar 2s linear infinite !important;
+  }
+}
